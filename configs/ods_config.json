@@ -1,0 +1,78 @@
+{
+  "ods_save_dir": "./ods_data",
+  "cookies_dir": "./src/_cookies",
+  "site_collect": {
+    "liepin": {
+      "site_name": "猎聘",
+      "web_url": "https://c.liepin.com/job/record/apply",
+      "collect_mode": "api",
+      "api_url": "https://api-c.liepin.com/api/com.liepin.capply.pc.apply-list",
+      "dom_selectors": []
+    },
+    "51job": {
+      "site_name": "前程无忧",
+      "web_url": "https://c.liepin.com/job/record/apply",
+      "collect_mode": "dom",
+      "api_url": "",
+      "dom_selectors": [
+        {
+          "col_name": "",
+          "text": "mes项目经理",
+          "css": "html > body > div > div:nth-of-type(2) > div:nth-of-type(3) > div > div > div > ul > div > div > li > div > div > a"
+        },
+        {
+          "col_name": "",
+          "text": "鼎华智能",
+          "css": "html > body > div > div:nth-of-type(2) > div:nth-of-type(3) > div > div > div > ul > div > div > li > div:nth-of-type(2) > a > span"
+        }
+      ]
+    },
+    "boss": {
+      "site_key": "boss",
+      "site_name": "boss直聘",
+      "web_url": "https://www.zhipin.com/web/geek/recommend?tab=2&page=1&tag=3",
+      "collect_mode": "dom",
+      "api_url": "",
+      "dom_selectors": [
+        {
+          "col_name": "",
+          "text": "运维组长&经理",
+          "css": "html > body > div > div:nth-of-type(2) > div:nth-of-type(3) > div > div > div > ul > div > div > li > div > div > a"
+        },
+        {
+          "col_name": "",
+          "text": "深圳火蚁数字信息技术",
+          "css": "html > body > div > div:nth-of-type(2) > div:nth-of-type(3) > div > div > div > ul > div > div > li > div:nth-of-type(2) > a > span"
+        },
+        {
+          "col_name": "",
+          "text": "10年以上",
+          "css": "html > body > div > div:nth-of-type(2) > div:nth-of-type(3) > div > div > div > ul > div > div > li > div > ul > li"
+        },
+        {
+          "col_name": "",
+          "text": "大专",
+          "css": "html > body > div > div:nth-of-type(2) > div:nth-of-type(3) > div > div > div > ul > div > div > li > div > ul > li:nth-of-type(2)"
+        },
+        {
+          "col_name": "",
+          "text": "-K·薪",
+          "css": "html > body > div > div:nth-of-type(2) > div:nth-of-type(3) > div > div > div > ul > div > div > li > div > div > span"
+        },
+        {
+          "col_name": "",
+          "text": "深圳·福田区·车公庙",
+          "css": "html > body > div > div:nth-of-type(2) > div:nth-of-type(3) > div > div > div > ul > div > div > li > div:nth-of-type(2) > span"
+        }
+      ]
+    },
+    "0": {
+      "site_key": "0",
+      "site_name": "1",
+      "web_url": "2",
+      "collect_mode": "api",
+      "api_url": "",
+      "dom_selectors": []
+    }
+  }
+}

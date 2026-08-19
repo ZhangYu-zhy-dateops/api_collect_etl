@@ -1,0 +1,77 @@
+{
+    "dwd_save_dir": "./dwd_data",
+    "global_export_columns": [
+        "公司名称",
+        "岗位名称",
+        "薪资",
+        "投递状态",
+        "投递时间",
+        "岗位链接",
+        "工作地点"
+    ],
+    "rule_map": {
+        "liepin": {
+            "site_name": "猎聘",
+            "field_mapping": {
+                "公司名称": "comp.compName",
+                "岗位名称": "job.title",
+                "薪资": "job.salary",
+                "投递状态": "applyInfo.applyStautsDesc",
+                "投递时间": "applyInfo.applyTime",
+                "岗位链接": "job.link",
+                "工作地点": "job.dq"
+            },
+            "column_format": {
+                "公司名称": "raw",
+                "岗位名称": "raw",
+                "薪资": "raw",
+                "投递状态": "raw",
+                "投递时间": "date_ymd",
+                "岗位链接": "hyperlink",
+                "工作地点": "raw"
+            }
+        },
+        "boss": {
+            "site_name": "boss直聘",
+            "field_mapping": {
+                "公司名称": "列名2",
+                "岗位名称": "列名1",
+                "薪资": "列名5",
+                "投递状态": "无",
+                "投递时间": "无",
+                "岗位链接": "无",
+                "工作地点": "列名6"
+            },
+            "column_format": {
+                "公司名称": "raw",
+                "岗位名称": "raw",
+                "薪资": "raw",
+                "投递状态": "raw",
+                "投递时间": "raw",
+                "岗位链接": "raw",
+                "工作地点": "raw"
+            }
+        },
+        "51job": {
+            "site_name": "前程无忧",
+            "field_mapping": {
+                "公司名称": "无",
+                "岗位名称": "无",
+                "薪资": "无",
+                "投递状态": "无",
+                "投递时间": "无",
+                "岗位链接": "无",
+                "工作地点": "无"
+            },
+            "column_format": {
+                "公司名称": "raw",
+                "岗位名称": "raw",
+                "薪资": "raw",
+                "投递状态": "raw",
+                "投递时间": "raw",
+                "岗位链接": "raw",
+                "工作地点": "raw"
+            }
+        }
+    }
+}

@@ -1,0 +1,12 @@
+[
+    {
+        "site_key": "liepin",
+        "site_name": "猎聘",
+        "web_url": "https://c.liepin.com/job/record/apply"
+    },
+    {
+        "site_key": "boss",
+        "site_name": "boss直聘",
+        "web_url": "https://www.zhipin.com/web/geek/recommend?tab=2&page=1&tag=3"
+    }
+]
