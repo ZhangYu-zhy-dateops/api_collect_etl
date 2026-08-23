@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API采集ETL工具 - 使用说明</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #f5f7fa; color: #222; line-height: 1.8; }
+        .container { max-width: 960px; margin: 0 auto; padding: 40px 24px 60px; }
+        h1 { font-size: 28px; font-weight: 700; color: #1976D2; margin-bottom: 8px; }
+        .subtitle { font-size: 14px; color: #888; margin-bottom: 32px; }
+        h2 { font-size: 22px; font-weight: 600; color: #333; margin-top: 48px; margin-bottom: 16px; padding-left: 12px; border-left: 4px solid #1976D2; }
+        h3 { font-size: 17px; font-weight: 600; color: #444; margin-top: 28px; margin-bottom: 10px; }
+        p { margin-bottom: 12px; }
+        .warn { background: #FFF3E0; border-left: 4px solid #FF9800; padding: 12px 16px; border-radius: 4px; margin: 16px 0; }
+        .tip { background: #E3F2FD; border-left: 4px solid #2196F3; padding: 12px 16px; border-radius: 4px; margin: 16px 0; }
+        .danger { background: #FDECEA; border-left: 4px solid #E53935; padding: 12px 16px; border-radius: 4px; margin: 16px 0; }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+        th, td { border: 1px solid #ddd; padding: 10px 14px; text-align: left; }
+        th { background: #f0f4f8; font-weight: 600; }
+        .screenshot { margin: 20px 0; text-align: center; }
+        .screenshot img { max-width: 100%; border: 1px solid #ddd; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .screenshot .caption { font-size: 13px; color: #888; margin-top: 6px; }
+        code { background: #f0f4f8; padding: 2px 6px; border-radius: 3px; font-family: "Cascadia Code", "Consolas", monospace; font-size: 14px; }
+        ol, ul { padding-left: 24px; margin-bottom: 12px; }
+        li { margin-bottom: 6px; }
+        .footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid #ddd; text-align: center; font-size: 13px; color: #aaa; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>📖 API采集ETL工具 - 使用说明</h1>
+    <p class="subtitle">版本：1.0 | 最后更新：2026-08</p>
+
+    <!-- ========== 一、界面概览 ========== -->
+    <h2>一、界面概览</h2>
+    <p>软件采用标签页结构，顶部为全局按钮，下方为三个步骤页，遵循 ODS → DWD → ADS 数仓分层流程：</p>
+
+    <div class="screenshot">
+        <img src="screenshots/01_overview.png" alt="主界面概览">
+        <div class="caption">▲ 主界面：顶部帮助按钮 + 三个步骤标签页</div>
+    </div>
+
+    <table>
+        <tr><th>标签页</th><th>功能</th><th>说明</th></tr>
+        <tr><td>第1步 数据采集(ODS)</td><td>站点管理、MDM同步、启动采集</td><td>管理主数据，配置采集参数</td></tr>
+        <tr><td>第2步 数据转换(DWD)</td><td>字段映射、校验、清洗转换</td><td>统一字段格式，生成标准明细</td></tr>
+        <tr><td>第3步 数据汇总(ADS)</td><td>多站点合并、导出Excel</td><td>一键汇总所有站点数据</td></tr>
+    </table>
+
+    <div class="tip">
+        💡 <strong>提示</strong>：顶部右侧 <strong>📖 使用说明</strong> 按钮可随时打开本文档。
+    </div>
+
+    <!-- ========== 二、第1步 ODS ========== -->
+    <h2>二、第1步：数据采集（ODS）</h2>
+
+    <h3>2.1 站点管理</h3>
+    <p>在表格中管理所有招聘站点的基础信息，数据存储在 <code>configs/mdm_config.json</code> 中。</p>
+    <div class="screenshot">
+        <img src="screenshots/02_step1_site_manage.png" alt="站点管理界面">
+        <div class="caption">▲ 站点管理：增删改站点，表格实时刷新</div>
+    </div>
+    <ul>
+        <li><strong>新增站点</strong>：点击「新增站点」按钮，填写站点标识（如 <code>liepin</code>）和站点名称（如 <code>猎聘</code>）</li>
+        <li><strong>编辑站点</strong>：选中表格行，点击「编辑站点」修改名称</li>
+        <li><strong>删除站点</strong>：选中行后点击「删除站点」，同步清理 ODS/DWD 中的孤儿配置</li>
+    </ul>
+
+    <h3>2.2 采集模式</h3>
+    <div class="danger">
+        🚫 <strong>当前不可用</strong>：以下采集功能因目标站点反爬策略更新暂不可用（Playwright 启动即白屏 / DOM 选择器失效）。ETL 管道不受影响，可手动将 CSV 放入 <code>ods_data/</code> 目录继续使用后续步骤。
+    </div>
+    <ul>
+        <li><strong>接口监听模式</strong>：Playwright 启动浏览器 → 打开目标站点 → 自动 Hook fetch → 用户从弹窗选择目标接口 → 自动保存响应为 CSV</li>
+        <li><strong>DOM 拾取模式</strong>：WebView2 启动浏览器 → 用户右键拾取元素 CSS 路径 → 程序按路径定时抓取 DOM 内容</li>
+    </ul>
+
+    <h3>2.3 数据保存</h3>
+    <p>采集到的原始数据以 <code>{站点标识}_{时间戳}.csv</code> 格式保存在 <code>ods_data/</code> 目录下。同一站点多次采集会生成多个文件，DWD 清洗时自动合并。</p>
+
+    <!-- ========== 三、第2步 DWD ========== -->
+    <h2>三、第2步：数据转换（DWD）</h2>
+
+    <h3>3.1 全局输出列配置</h3>
+    <p>点击 <strong>「📋 全局输出列」</strong> 按钮，设置所有站点共享的输出字段列表。</p>
+    <div class="screenshot">
+        <img src="screenshots/04_step2_global_cols.png" alt="全局输出列配置">
+        <div class="caption">▲ 全局输出列：定义所有站点最终输出的统一字段</div>
+    </div>
+    <p>例如：<code>职位名称</code>、<code>公司</code>、<code>薪资</code>、<code>城市</code>、<code>投递时间</code>、<code>详情链接</code></p>
+
+    <h3>3.2 站点字段映射</h3>
+    <p>在表格中 <strong>双击站点行</strong>，打开字段映射编辑窗口：</p>
+    <div class="screenshot">
+        <img src="screenshots/05_step2_field_mapping.png" alt="字段映射编辑窗口">
+        <div class="caption">▲ 双击行打开映射编辑：左侧全局列 → 右侧源字段 + 格式规则</div>
+    </div>
+    <ul>
+        <li><strong>源字段</strong>：下拉列表自动读取 ODS CSV 表头，选择该站点对应的原始字段</li>
+        <li><strong>选择"无"</strong>：表示该站点没有此字段，输出时填充字符串"无"</li>
+        <li><strong>格式规则</strong>：每行可单独设置（strip / hyperlink / decimal_2 / int / date_ymd）</li>
+    </ul>
+
+    <h3>3.3 校验与转换</h3>
+    <div class="screenshot">
+        <img src="screenshots/06_step2_verify_transform.png" alt="校验与转换">
+        <div class="caption">▲ 点击按钮后先校验再转换，状态列实时反馈结果</div>
+    </div>
+    <ol>
+        <li>点击 <strong>「✅校验+▶转换生成DW明细」</strong></li>
+        <li>程序自动校验所有站点（ODS 文件是否存在、字段映射是否完整）</li>
+        <li>校验失败的行在状态列标红，需双击修正后重试</li>
+        <li>全部通过后自动执行转换：读取 ODS CSV → 字段映射 → 格式转换 → 去重 → 输出到 <code>dwd_data/{站点标识}_dwd.csv</code></li>
+    </ol>
+
+    <h3>3.4 清理工具</h3>
+    <p>点击 <strong>「> 更多」</strong> 展开面板：</p>
+    <ul>
+        <li><strong>🧹清理废弃映射字段</strong>：删除全局列中已移除的字段在站点映射中的残留配置</li>
+        <li><strong>🧹清理废弃站点</strong>：删除 MDM 中已不存在但 DWD 配置中仍有残留的站点规则</li>
+    </ul>
+
+    <!-- ========== 四、第3步 ADS ========== -->
+    <h2>四、第3步：数据汇总（ADS）</h2>
+
+    <h3>4.1 生成汇总</h3>
+    <div class="screenshot">
+        <img src="screenshots/07_step3_ads_export.png" alt="ADS汇总导出">
+        <div class="caption">▲ 一键合并所有站点 DWD 数据，输出 Excel</div>
+    </div>
+    <ol>
+        <li>确保 <code>dwd_data/</code> 下已有清洗后的明细文件</li>
+        <li>点击 <strong>「生成汇总数据」</strong> 按钮</li>
+        <li>程序自动拼接所有站点数据，执行全行去重</li>
+        <li>弹出成功提示，Excel 文件保存在 <code>ads_output/</code> 目录下，并自动打开</li>
+    </ol>
+
+    <h3>4.2 输出示例</h3>
+    <div class="screenshot">
+        <img src="screenshots/08_ads_excel_preview.png" alt="Excel输出预览">
+        <div class="caption">▲ 汇总 Excel：多站点数据统一格式，超链接可直接点击</div>
+    </div>
+
+    <!-- ========== 五、常见问题 ========== -->
+    <h2>五、常见问题</h2>
+
+    <h3>Q1：采集按钮点了没反应？</h3>
+    <p>采集层因反爬策略更新当前不可用。你可以手动将招聘网站的投递记录导出为 CSV，按 <code>{站点标识}_xxx.csv</code> 命名放入 <code>ods_data/</code> 目录，然后从第2步开始使用。</p>
+
+    <h3>Q2：校验提示"未配置全局输出字段"？</h3>
+    <p>先点击第2步的「📋 全局输出列」按钮，添加至少一个输出字段（如"职位名称"），保存后再进行映射。</p>
+
+    <h3>Q3：DWD 转换后某些列全是"无"？</h3>
+    <p>检查该站点的字段映射，确认对应全局列的源字段是否选择了"无"。如果是该站点确实没有此数据，则"无"是正常标记。</p>
+
+    <h3>Q4：修改了站点名称，为什么 DWD 里还是旧的？</h3>
+    <p>修改 MDM 后需要点击第1步的「🔄 MDM同步+刷新」按钮，同步会更新 DWD 规则中的站点名称。</p>
+
+    <h3>Q5：如何备份我的配置？</h3>
+    <p>只需备份 <code>configs/</code> 目录下的所有 JSON 文件。数据文件（ods_data/、dwd_data/、ads_output/）可随时重新生成。</p>
+
+    <div class="footer">
+        API采集分层ETL工具 · 使用说明 · 仅供学习参考
+    </div>
+
+</div>
+</body>
+</html>

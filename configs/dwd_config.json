@@ -13,13 +13,13 @@
         "liepin": {
             "site_name": "猎聘",
             "field_mapping": {
-                "公司名称": "comp.compName",
-                "岗位名称": "job.title",
-                "薪资": "job.salary",
-                "投递状态": "applyInfo.applyStautsDesc",
-                "投递时间": "applyInfo.applyTime",
-                "岗位链接": "job.link",
-                "工作地点": "job.dq"
+                "公司名称": "",
+                "岗位名称": "",
+                "薪资": "",
+                "投递状态": "",
+                "投递时间": "",
+                "岗位链接": "",
+                "工作地点": ""
             },
             "column_format": {
                 "公司名称": "raw",
