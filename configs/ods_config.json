@@ -62,7 +62,7 @@
             "site_key": "boss",
             "site_name": "boss直聘",
             "web_url": "https://www.zhipin.com/web/geek/recommend?tab=2&page=1&tag=3",
-            "collect_mode": "api",
+            "collect_mode": "dom",
             "api_url": "",
             "dom_selectors": [
                 {
